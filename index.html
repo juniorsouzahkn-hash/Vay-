@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vey Character Forge</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Projeto Vey</h1>
+      <p class="subtitle">Vey Character Forge · Gerador Profissional de Personagens</p>
+    </div>
+    <div class="top-actions">
+      <button id="generateAllBtn">Gerar Aleatório Completo</button>
+      <button id="infiniteBtn">Infinite Mode (x10)</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel form-panel">
+      <h2>Campos Fixos (Preservados)</h2>
+      <form id="fixedForm" class="form-grid">
+        <label>Nome próprio
+          <input id="firstName" type="text" placeholder="Ex: Aria" required />
+        </label>
+
+        <label>Apelido / alcunha / nome de guerra
+          <input id="nickname" type="text" placeholder="Opcional" />
+        </label>
+
+        <label>URL da foto de perfil
+          <input id="photoUrl" type="url" placeholder="https://..." />
+        </label>
+
+        <label>Ou upload da foto
+          <input id="photoUpload" type="file" accept="image/*" />
+        </label>
+
+        <label>Gênero
+          <select id="gender">
+            <option>Masculino</option>
+            <option>Feminino</option>
+            <option>Não-binário</option>
+            <option>Outro</option>
+            <option>Prefiro não informar</option>
+          </select>
+        </label>
+
+        <label id="genderCustomWrap" class="hidden">Descrição de gênero
+          <input id="genderCustom" type="text" placeholder="Descreva" />
+        </label>
+
+        <label>Cor da pele
+          <input id="skinColor" type="text" list="skinPalette" placeholder="Ex: Élfico pálido lunar" />
+          <datalist id="skinPalette"></datalist>
+        </label>
+
+        <label>Cor do cabelo
+          <input id="hairColor" type="text" list="hairPalette" placeholder="Ex: Preto ônix" />
+          <datalist id="hairPalette"></datalist>
+        </label>
+
+        <label>Cor dos olhos
+          <input id="eyeColor" type="text" list="eyePalette" placeholder="Ex: Dourado líquido" />
+          <datalist id="eyePalette"></datalist>
+        </label>
+
+        <label>Idade aparente
+          <input id="apparentAge" type="text" placeholder="Ex: aparenta 27 anos" />
+        </label>
+      </form>
+
+      <div class="regenerate-grid">
+        <button id="regenStoryBtn">Regerar Apenas História</button>
+        <button id="regenItemsBtn">Regerar Apenas Armas & Equipamentos</button>
+        <button id="regenVisualBtn">Regerar Apenas Roupas & Visual</button>
+        <button id="regenNamesBtn">Regerar Apenas Títulos & Nomes</button>
+        <button id="regenClassBtn">Regerar Apenas Classe e Habilidades</button>
+      </div>
+
+      <div class="save-export-actions">
+        <button id="saveBtn">Salvar Personagem</button>
+        <button id="exportJsonBtn">Exportar JSON</button>
+        <button id="exportPdfBtn">Exportar PDF</button>
+      </div>
+
+      <h3>Personagens Salvos</h3>
+      <ul id="savedList" class="saved-list"></ul>
+    </section>
+
+    <section class="panel card-panel">
+      <article class="character-sheet" id="sheet">
+        <div class="sheet-center">
+          <img id="profileImage" alt="Foto do personagem" src="" />
+          <div>
+            <h2 id="displayName">Aguardando geração...</h2>
+            <p id="displayMeta"></p>
+            <p id="displayWarName" class="war-name"></p>
+          </div>
+        </div>
+
+        <div class="sheet-sides">
+          <section class="card">
+            <h3>Nomes, Linhagem e Títulos</h3>
+            <p id="namesBlock"></p>
+          </section>
+
+          <section class="card">
+            <h3>Raça, Classe e Subclasse</h3>
+            <p id="classBlock"></p>
+          </section>
+
+          <section class="card">
+            <h3>Armas & Equipamentos</h3>
+            <ul id="itemsBlock"></ul>
+          </section>
+
+          <section class="card">
+            <h3>Roupas, Armadura e Estilo</h3>
+            <p id="visualBlock"></p>
+          </section>
+
+          <section class="card">
+            <h3>Personalidade, Alinhamento e Habilidades</h3>
+            <p id="personalityBlock"></p>
+          </section>
+
+          <section class="card card-large">
+            <h3>História de Fundo</h3>
+            <p id="storyBlock"></p>
+          </section>
+        </div>
+      </article>
+
+      <section id="infiniteContainer" class="infinite-grid"></section>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
